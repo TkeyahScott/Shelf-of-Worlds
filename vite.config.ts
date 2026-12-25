@@ -2,6 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { rundotGameLibrariesPlugin } from '@series-inc/rundot-game-sdk/vite';
+import { rundotGamePlaygroundPlugin } from '@series-inc/rundot-game-sdk/vite';
+
 
 export default defineConfig({
     // REQUIRED for RUN: deployed builds are served from a subdirectory, so all
@@ -13,7 +15,11 @@ export default defineConfig({
     // bundle. Externalization only engages when the installed version exactly
     // matches the host's — hence the exact react/react-dom pins in package.json.
     // `npm run build:bundled` disables it for a standalone build.
-    plugins: [rundotGameLibrariesPlugin(), react(), tailwindcss()],
+    plugins: [
+            // rundot-import:vite-plugins:begin
+            rundotGamePlaygroundPlugin({ target: 'playground' }),
+             // rundot-import:vite-plugins:end
+            rundotGameLibrariesPlugin(), react(), tailwindcss()],
     server: {
         allowedHosts: true,
     },

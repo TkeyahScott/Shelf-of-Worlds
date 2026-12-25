@@ -20,7 +20,7 @@
         "typescript",
         "game"
     ],
-    "license": "SEE LICENSE IN LICENSE.txt",
+    "license": "SEE LICENSE IN license.txt",
     "allowScripts": {
         "@firebase/util": true,
         "@series-inc/rundot-game-sdk": true,
