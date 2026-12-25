@@ -1,0 +1,90 @@
+@import "tailwindcss";
+/* RUN's type: Inter for body text, IBM Plex Sans for titles — the same faces
+   the RUN app uses. Bundled, so no font request leaves the game. Inter is the
+   variable font so every weight (medium through black) is a real face. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/ibm-plex-sans/latin-700.css";
+
+@theme {
+    /* RUN brand — mirrors the RUN app's design tokens. The loading screen
+       uses these so every game opens on the same RUN look; keep them. */
+    --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "IBM Plex Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --color-run-cyan: #17cdff;
+    --color-run-canvas: #0a0a0a;
+    --color-run-text: #fafafa;
+    --color-run-muted: #a3a3a3;
+    --color-run-track: #262626;
+}
+
+@theme {
+    /* ADAPT: game palette — these become Tailwind utilities (bg-primary,
+       text-primary, bg-surface, ...). Add the game's full palette here. */
+    --color-primary: #22c55e;
+    --color-surface: #0b1020;
+}
+
+/* ---------------------------------------------------------------------------
+   Viewport + device frame — the pattern production RUN games use. The app is a
+   centered portrait column: full-width on phones, letterboxed 9:16 on
+   desktop/landscape, page scroll and zoom fully locked.
+--------------------------------------------------------------------------- */
+
+:root {
+    --game-w: 100vw;
+    /* The RUN host already pads below its native header, so we deliberately
+       do NOT use env(safe-area-inset-top) — it double-pads on Android.
+       Consume via the pt-safe-top utility below. */
+    --safe-top: 0px;
+}
+
+@media (orientation: landscape) {
+    /* ADAPT: 9/16 assumes a portrait game (game.config orientation:
+       "portrait"). For a landscape game, drop this override and set
+       "orientation": "landscape" in game.config.prod.json instead. */
+    :root {
+        --game-w: min(100vw, calc(100dvh * 9 / 16));
+    }
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #000; /* letterbox bars */
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+    position: fixed;
+    inset: 0;
+}
+
+/* The device frame every screen renders inside (see ui/App.jsx). */
+#app-frame {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--game-w);
+    overflow: hidden;
+}
+
+/* Safe-area utilities. Bottom uses the real env inset (home indicator);
+   top uses --safe-top per the note above. */
+@utility pt-safe-top {
+    padding-top: calc(0.5rem + var(--safe-top));
+}
+@utility pb-safe-bottom {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
