@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import RundotGameAPI from '@series-inc/rundot-game-sdk/api';
 import App from './ui/app.tsx';
 import { store } from './state/store.ts';
-import { initSdk } from './sdk/runSdk.ts';
+import { initSdk } from './sdk/runsdk.ts';
 import { loadProgress } from './state/progress.ts';
 import { event } from './sdk/events.ts';
 import { warmAssets } from './assets/preload.ts';

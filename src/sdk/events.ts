@@ -1,5 +1,5 @@
 import RundotGameAPI from '@series-inc/rundot-game-sdk/api';
-import { registerLifecycles } from './runSdk.ts';
+import { registerLifecycles } from './runsdk.ts';
 import { store } from '../state/store.ts';
 import { saveSystem } from '../state/progress.ts';
 
